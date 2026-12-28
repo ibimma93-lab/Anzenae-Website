@@ -170,34 +170,36 @@
 
   <main class="mx-auto max-w-6xl px-4 sm:px-6 space-y-20 sm:space-y-28 pt-6 pb-24">
     <!-- 1. Hero Section -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-      <div class="lg:col-span-7 liquid-glass rounded-[2.25rem] p-7 sm:p-11 lg:p-12 aos-reveal">
-        <!-- Shot 2: Replaced emblem, tagline, title, and subtitle with ANZENAE styled Terracotta.png -->
-        <div class="mb-7">
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+      <div class="lg:col-span-7 liquid-glass rounded-[2.25rem] p-7 sm:p-10 lg:p-11 flex flex-col justify-between aos-reveal">
+        <!-- Shot 2: Tightly cropped container removes extra whitespace around ANZENAE styled Terracotta.png -->
+        <div class="w-full max-w-md aspect-[3/1.05] overflow-hidden flex items-center justify-start -ml-1 mb-6">
           <img
             src="ANZENAE styled Terracotta.png"
             alt="ANZENAE — Where wellness meets connection"
-            class="w-full max-w-md h-auto object-contain"
+            class="w-full h-full object-cover object-center scale-110"
           />
         </div>
 
-        <p class="text-base sm:text-lg text-[#564B43] leading-relaxed max-w-xl mb-8">
-          You spend so much time being the anchor for everyone else. Welcome to the circle that pours back into you. Because caring for yourself isn't a luxury; it's essential.
-        </p>
+        <div class="space-y-6">
+          <p class="text-base sm:text-lg text-[#564B43] leading-relaxed max-w-xl">
+            You spend so much time being the anchor for everyone else. Welcome to the circle that pours back into you. Because caring for yourself isn't a luxury; it's essential.
+          </p>
 
-        <div class="flex flex-wrap items-center gap-3.5">
-          <a href="#contact" class="px-7 py-3.5 rounded-2xl font-label text-xs uppercase tracking-[0.14em] font-medium bg-sage text-white hover:bg-[#697969] shadow-md transition">
-            Join the Circle
-          </a>
-          <a href="#experience" class="px-7 py-3.5 rounded-2xl font-label text-xs uppercase tracking-[0.14em] font-medium liquid-glass-strong text-espresso hover:bg-white transition">
-            Explore the Experience
-          </a>
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a href="#contact" class="px-7 py-3.5 rounded-2xl font-label text-xs uppercase tracking-[0.14em] font-medium bg-sage text-white hover:bg-[#697969] shadow-md transition">
+              Join the Circle
+            </a>
+            <a href="#experience" class="px-7 py-3.5 rounded-2xl font-label text-xs uppercase tracking-[0.14em] font-medium liquid-glass-strong text-espresso hover:bg-white transition">
+              Explore the Experience
+            </a>
+          </div>
         </div>
       </div>
 
-      <div class="lg:col-span-5 aos-reveal">
-        <div class="liquid-glass rounded-[2.25rem] p-3.5">
-          <div class="relative overflow-hidden rounded-[1.75rem] aspect-[4/5] bg-[#E6DDD3]">
+      <div class="lg:col-span-5 aos-reveal flex">
+        <div class="liquid-glass rounded-[2.25rem] p-3.5 w-full flex flex-col">
+          <div class="relative overflow-hidden rounded-[1.75rem] aspect-[4/5] w-full flex-1 bg-[#E6DDD3]">
             <img
               src="hero image.jpeg"
               alt="Diverse women of different races and ages smiling and laughing together indoors in white silk pajamas"
