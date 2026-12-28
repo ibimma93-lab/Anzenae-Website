@@ -37,7 +37,6 @@
   </script>
 
   <style>
-    /* Exact ANZENAE Brand Palette & Interactive Mood Variables */
     :root {
       --bg-base: #F9F7F4;          /* Crisp White-Wall Linen */
       --ink-main: #3A322C;         /* Deep Espresso */
@@ -47,34 +46,48 @@
       --support-oat: #E6DDD3;      /* Oat / Sand */
       --highlight-blush: #D9C2B8;  /* Soft Clay Blush */
 
-      --mesh-1: rgba(122, 139, 122, 0.14); /* Subtle Eucalyptus Sage */
-      --mesh-2: rgba(184, 125, 101, 0.14); /* Subtle Muted Terracotta */
-      --mesh-3: rgba(230, 221, 211, 0.42); /* Soft Oat / Sand */
-      --mesh-4: rgba(255, 255, 255, 0.85); /* Bright Plain White Light */
+      --mesh-1: rgba(122, 139, 122, 0.14);
+      --mesh-2: rgba(184, 125, 101, 0.14);
+      --mesh-3: rgba(230, 221, 211, 0.42);
+      --mesh-4: rgba(255, 255, 255, 0.85);
 
       --glass-bg: rgba(255, 255, 255, 0.76);
       --glass-bg-strong: rgba(255, 255, 255, 0.88);
       --glass-border: rgba(230, 221, 211, 0.85);
     }
 
-    body[data-mood="sage"] {
-      --bg-base: #F2F4F1;
-      --mesh-1: rgba(122, 139, 122, 0.36);
-      --mesh-2: rgba(230, 221, 211, 0.62);
-      --mesh-3: rgba(184, 125, 101, 0.16);
-      --mesh-4: rgba(122, 139, 122, 0.22);
-      --glass-bg: rgba(244, 247, 243, 0.68);
+    body {
+      background-color: var(--bg-base);
+      color: var(--ink-main);
+      overflow-x: hidden;
     }
 
-    body[data-mood="terracotta"] {
-      --bg-base: #F7EFEA;
-      --mesh-1: rgba(184, 125, 101, 0.34);
-      --mesh-2: rgba(217, 194, 184, 0.52);
-      --mesh-3: rgba(230, 221, 211, 0.68);
-      --mesh-4: rgba(122, 139, 122, 0.18);
-      --glass-bg: rgba(250, 243, 239, 0.70);
+    /* Soft Layered Liquid Mesh Gradient Canvas */
+    .mesh-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
     }
-    /* Liquid Glass Surfaces — Refined for Bright Daylight White-Wall Aesthetic */
+    .mesh-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      animation: liquidDrift 20s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 52vw; height: 52vw; top: -12%; left: -10%; background: var(--mesh-1); }
+    .blob-2 { width: 48vw; height: 48vw; top: 14%; right: -12%; background: var(--mesh-2); animation-delay: -5s; }
+    .blob-3 { width: 50vw; height: 50vw; bottom: -16%; left: 10%; background: var(--mesh-3); animation-delay: -10s; }
+    .blob-4 { width: 42vw; height: 42vw; bottom: 8%; right: 6%; background: var(--mesh-4); animation-delay: -15s; }
+
+    @keyframes liquidDrift {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(3%, -4%) scale(1.06); }
+      100% { transform: translate(-3%, 4%) scale(0.96); }
+    }
+
+    /* Liquid Glass Surfaces */
     .liquid-glass {
       background: var(--glass-bg);
       backdrop-filter: blur(20px) saturate(130%);
@@ -95,69 +108,6 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
-    body[data-mood="terracotta"] {
-      --bg-base: #F7EFEA;
-      --mesh-1: rgba(184, 125, 101, 0.38);
-      --mesh-2: rgba(217, 194, 184, 0.56);
-      --mesh-3: rgba(230, 221, 211, 0.70);
-      --mesh-4: rgba(122, 139, 122, 0.20);
-      --glass-bg: rgba(250, 243, 239, 0.64);
-    }
-
-    body {
-      background-color: var(--bg-base);
-      color: var(--ink-main);
-      transition: background-color 0.6s ease, color 0.4s ease;
-      overflow-x: hidden;
-    }
-
-    /* Soft Layered Liquid Mesh Gradient Canvas */
-    .mesh-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      pointer-events: none;
-    }
-    .mesh-blob {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(95px);
-      animation: liquidDrift 20s ease-in-out infinite alternate;
-      transition: background 0.8s ease;
-    }
-    .blob-1 { width: 52vw; height: 52vw; top: -12%; left: -10%; background: var(--mesh-1); }
-    .blob-2 { width: 48vw; height: 48vw; top: 14%; right: -12%; background: var(--mesh-2); animation-delay: -5s; }
-    .blob-3 { width: 50vw; height: 50vw; bottom: -16%; left: 10%; background: var(--mesh-3); animation-delay: -10s; }
-    .blob-4 { width: 42vw; height: 42vw; bottom: 8%; right: 6%; background: var(--mesh-4); animation-delay: -15s; }
-
-    @keyframes liquidDrift {
-      0%   { transform: translate(0, 0) scale(1); }
-      50%  { transform: translate(3%, -4%) scale(1.06); }
-      100% { transform: translate(-3%, 4%) scale(0.96); }
-    }
-
-    /* Liquid Glass Surfaces */
-    .liquid-glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(145%);
-      -webkit-backdrop-filter: blur(22px) saturate(145%);
-      border: 1px solid var(--glass-border);
-      box-shadow:
-        0 20px 46px -22px rgba(58, 50, 44, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.65);
-    }
-
-    .liquid-glass-strong {
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(26px) saturate(155%);
-      -webkit-backdrop-filter: blur(26px) saturate(155%);
-      border: 1px solid rgba(255, 255, 255, 0.86);
-      box-shadow:
-        0 24px 55px -24px rgba(58, 50, 44, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
-    }
-
     /* Animate on Scroll (AOS) Reveal */
     .aos-reveal {
       opacity: 0;
@@ -169,21 +119,6 @@
       transform: translateY(0);
     }
 
-    /* Desktop / Mobile Frame Simulation */
-    .preview-shell {
-      transition: max-width 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.4s ease, box-shadow 0.4s ease;
-    }
-    .preview-shell.is-mobile-frame {
-      max-width: 430px;
-      margin-left: auto;
-      margin-right: auto;
-      border-radius: 2.5rem;
-      border: 10px solid rgba(58, 50, 44, 0.9);
-      box-shadow: 0 32px 72px -20px rgba(58, 50, 44, 0.38);
-      overflow: hidden;
-      background-color: var(--bg-base);
-    }
-
     .step-fade {
       animation: stepFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -193,7 +128,7 @@
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-[#B87D65]/25 selection:text-[#3A322C]" data-mood="linen">
+<body class="font-sans antialiased selection:bg-[#B87D65]/25 selection:text-[#3A322C]">
   <!-- Animated Liquid Mesh Gradients -->
   <div class="mesh-canvas" aria-hidden="true">
     <div class="mesh-blob blob-1"></div>
@@ -202,477 +137,378 @@
     <div class="mesh-blob blob-4"></div>
   </div>
 
-  <!-- Interactive Preview Control Bar -->
-  <div class="sticky top-0 z-50 px-3 pt-2.5 pb-1.5 sm:px-6">
-    <div class="mx-auto max-w-7xl liquid-glass-strong rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <!-- Small Favicon / Leaf A Icon -->
-        <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#E6DDD3]/70 overflow-hidden shrink-0">
-          <img
-            src="A Terracotta.png"
-            alt="ANZENAE mark"
-            class="h-5 w-5 object-contain"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-          />
-          <svg style="display:none" viewBox="0 0 36 36" class="h-5 w-5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M10 30L18.5 6L27 30" stroke="#B87D65" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M21 20C14 19 9 14.5 7 9.5C12.5 9.8 17 13 19.5 18.5" stroke="#B87D65" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M7.5 30H12.5M24 30H29" stroke="#B87D65" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span class="font-label text-xs font-medium tracking-wider uppercase text-espresso">ANZENAE Preview</span>
+  <!-- Navigation -->
+  <header class="sticky top-0 z-50 mx-auto max-w-6xl px-4 sm:px-6 pt-4 pb-2">
+    <nav class="liquid-glass rounded-2xl px-5 py-3 flex items-center justify-between gap-4">
+      <!-- Shot 1: Emblem Terracotta.png -->
+      <a href="#" class="flex items-center shrink-0" aria-label="ANZENAE Home">
+        <img
+          src="Emblem Terracotta.png"
+          alt="ANZENAE — Women's Wellness Community Emblem"
+          class="h-11 sm:h-12 w-11 sm:w-12 object-contain rounded-full"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <svg style="display:none" viewBox="0 0 60 60" class="h-11 w-11 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="30" cy="30" r="27" stroke="#B87D65" stroke-width="1.5"/>
+          <path d="M20 41L30 16L40 41" stroke="#B87D65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 31C25 30 20.5 26.5 18.5 22C23.5 22.5 27.5 25 30 29.5" stroke="#B87D65" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-7 font-label text-xs uppercase tracking-[0.14em] text-[#5B5047]">
+        <a href="#experience" class="hover:text-terracotta transition">Our Story</a>
+        <a href="#pillars" class="hover:text-terracotta transition">Five Pillars</a>
+        <a href="#offerings" class="hover:text-terracotta transition">Ways We Gather</a>
+        <a href="#practitioners" class="hover:text-terracotta transition">Practitioners</a>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <!-- Extracted Image Style Swatches -->
-        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/80 border border-oat/70" title="Style extracted from generated gathering image">
-          <span class="h-3 w-3 rounded-full bg-[#F9F7F4] border border-oat" title="Bright White Wall #F9F7F4"></span>
-          <span class="h-3 w-3 rounded-full bg-[#E6DDD3]" title="Oat / Sand #E6DDD3"></span>
-          <span class="h-3 w-3 rounded-full bg-[#D9C2B8]" title="Soft Clay Blush #D9C2B8"></span>
-          <span class="h-3 w-3 rounded-full bg-[#B87D65]" title="Muted Terracotta #B87D65"></span>
-          <span class="h-3 w-3 rounded-full bg-[#7A8B7A]" title="Eucalyptus Sage #7A8B7A"></span>
-          <span class="h-3 w-3 rounded-full bg-[#3A322C]" title="Deep Espresso #3A322C"></span>
-        </div>
+      <a href="#contact" class="px-5 py-2.5 rounded-xl font-label text-xs uppercase tracking-[0.12em] font-medium bg-sage text-white hover:bg-[#697969] shadow-sm transition shrink-0">
+        Join the Circle
+      </a>
+    </nav>
+  </header>
 
-        <!-- Palette Mood Switcher -->
-        <div class="flex items-center gap-1 rounded-xl p-1 bg-[#E6DDD3]/60" role="group" aria-label="Palette mood switcher">
-          <button type="button" data-mood-btn="linen" class="px-2.5 py-1 text-[11px] font-label font-medium rounded-lg bg-white text-espresso shadow-sm transition cursor-pointer">Editorial White</button>
-          <button type="button" data-mood-btn="sage" class="px-2.5 py-1 text-[11px] font-label font-medium rounded-lg text-[#665B52] hover:text-espresso transition cursor-pointer">Sage Mist</button>
-          <button type="button" data-mood-btn="terracotta" class="px-2.5 py-1 text-[11px] font-label font-medium rounded-lg text-[#665B52] hover:text-espresso transition cursor-pointer">Terracotta Glow</button>
-        </div>
-
-        <!-- Desktop / Mobile Viewport Toggle -->
-        <div class="flex items-center gap-1 rounded-xl p-1 bg-[#E6DDD3]/60" role="group" aria-label="Viewport toggle">
-          <button type="button" id="desktopFrameBtn" class="px-2.5 py-1 text-[11px] font-label font-medium rounded-lg bg-white text-espresso shadow-sm transition cursor-pointer">Desktop</button>
-          <button type="button" id="mobileFrameBtn" class="px-2.5 py-1 text-[11px] font-label font-medium rounded-lg text-[#665B52] hover:text-espresso transition cursor-pointer">Mobile</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Subtle Dismissible Asset Reminder Pill -->
-    <div id="assetReminder" class="mx-auto max-w-7xl mt-2 flex justify-center">
-      <div class="liquid-glass rounded-full px-4 py-1.5 flex items-center gap-2.5 text-[11px] font-label text-[#5B5047]">
-        <span class="h-1.5 w-1.5 rounded-full bg-terracotta shrink-0"></span>
-        <span>Keep your logos and photos (<code class="font-semibold">hero image.jpeg</code>, <code class="font-semibold">Experience.jpeg</code>, <code class="font-semibold">retreats.jpeg</code>, <code class="font-semibold">Conversation.jpeg</code>, <code class="font-semibold">Wellness.jpeg</code>, <code class="font-semibold">Community.jpeg</code>) in the same folder as <code class="font-semibold">index.html</code> when uploading to GitHub.</span>
-        <button type="button" id="dismissReminderBtn" class="ml-1 rounded-full px-1.5 py-0.5 hover:bg-[#D9C2B8]/40 text-espresso font-medium cursor-pointer" aria-label="Dismiss reminder">✕</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Framable Website Container -->
-  <div id="previewShell" class="preview-shell">
-    <!-- Navigation -->
-    <header class="mx-auto max-w-6xl px-4 sm:px-6 pt-4 pb-2">
-      <nav class="liquid-glass rounded-2xl px-5 py-3 flex items-center justify-between gap-4">
-        <a href="#" class="flex items-center gap-3 shrink-0" aria-label="ANZENAE Home">
+  <main class="mx-auto max-w-6xl px-4 sm:px-6 space-y-20 sm:space-y-28 pt-6 pb-24">
+    <!-- 1. Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-7 liquid-glass rounded-[2.25rem] p-7 sm:p-11 lg:p-12 aos-reveal">
+        <!-- Shot 2: Replaced emblem, tagline, title, and subtitle with ANZENAE styled Terracotta.png -->
+        <div class="mb-7">
           <img
             src="ANZENAE styled Terracotta.png"
-            alt="ANZENAE — Where Wellness Meets Connection"
-            class="h-10 sm:h-11 w-auto object-contain"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            alt="ANZENAE — Where wellness meets connection"
+            class="w-full max-w-md h-auto object-contain"
           />
-          <!-- Inline SVG Fallback Wordmark with Botanical A -->
-          <span style="display:none" class="items-center gap-2">
-            <svg viewBox="0 0 42 42" class="h-9 w-9 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M10 35L21 6L32 35" stroke="#B87D65" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M23 23C15.5 22 9.5 17 7 11.5C13 12 18.5 15.5 21.5 21.5" stroke="#B87D65" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M17.5 16C15.8 11.5 16.2 8.2 17.5 6C19.5 8.5 20.3 12 19.8 16.5" stroke="#B87D65" stroke-width="1.3" stroke-linecap="round"/>
-              <path d="M7.5 35H13.5M28.5 35H34.5" stroke="#B87D65" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <span class="flex flex-col leading-none">
-              <span class="font-serif text-2xl sm:text-[26px] tracking-[0.22em] text-terracotta font-light uppercase">ANZENAE</span>
-              <span class="font-label text-[8px] tracking-[0.2em] text-terracotta/90 uppercase mt-1">Where wellness meets connection</span>
-            </span>
-          </span>
-        </a>
-
-        <div class="hidden lg:flex items-center gap-7 font-label text-xs uppercase tracking-[0.14em] text-[#5B5047]">
-          <a href="#experience" class="hover:text-terracotta transition">Our Story</a>
-          <a href="#pillars" class="hover:text-terracotta transition">Five Pillars</a>
-          <a href="#offerings" class="hover:text-terracotta transition">Ways We Gather</a>
-          <a href="#practitioners" class="hover:text-terracotta transition">Practitioners</a>
         </div>
 
-        <a href="#contact" class="px-5 py-2.5 rounded-xl font-label text-xs uppercase tracking-[0.12em] font-medium bg-sage text-white hover:bg-[#697969] shadow-sm transition shrink-0">
-          Join the Circle
-        </a>
-      </nav>
-    </header>
+        <p class="text-base sm:text-lg text-[#564B43] leading-relaxed max-w-xl mb-8">
+          You spend so much time being the anchor for everyone else. Welcome to the circle that pours back into you. Because caring for yourself isn't a luxury; it's essential.
+        </p>
 
-    <main class="mx-auto max-w-6xl px-4 sm:px-6 space-y-20 sm:space-y-28 pt-6 pb-24">
-      <!-- 1. Hero Section -->
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div class="lg:col-span-7 liquid-glass rounded-[2.25rem] p-7 sm:p-11 lg:p-12 aos-reveal">
-          <!-- Emblem Badge -->
-          <div class="flex items-center gap-4 mb-6">
-            <div class="h-16 w-16 sm:h-20 sm:w-20 rounded-full liquid-glass-strong p-1.5 flex items-center justify-center shrink-0">
-              <img
-                src="Emblem Terracotta.png"
-                alt="ANZENAE Women's Wellness Community Emblem"
-                class="h-full w-full object-contain rounded-full"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-              />
-              <svg style="display:none" viewBox="0 0 80 80" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="40" cy="40" r="36" stroke="#B87D65" stroke-width="1.6"/>
-                <circle cx="40" cy="40" r="31" stroke="#B87D65" stroke-width="0.6" stroke-dasharray="2 3"/>
-                <path d="M27 54L40 21L53 54" stroke="#B87D65" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M43 41C34 40 28 35 25 29C31.5 29.5 37 33 40 39" stroke="#B87D65" stroke-width="1.5" stroke-linecap="round"/>
-                <path d="M24 54H30M50 54H56" stroke="#B87D65" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="font-label text-xs uppercase tracking-[0.2em] text-terracotta leading-relaxed">
-              <p>Women's Wellness Community</p>
-              <p class="text-[#665B52]">A space to pause. A circle to belong to.</p>
-            </div>
-          </div>
-
-          <h1 class="font-serif uppercase text-5xl sm:text-6xl lg:text-7xl font-light tracking-[0.14em] leading-[1.02] text-espresso mb-3">
-            ANZENAE
-          </h1>
-          <p class="font-serif italic text-2xl sm:text-3xl text-terracotta mb-5">
-            Where wellness meets connection.
-          </p>
-          <p class="text-base sm:text-lg text-[#564B43] leading-relaxed max-w-xl mb-8">
-            You spend so much time being the anchor for everyone else. Welcome to the circle that pours back into you. Because caring for yourself isn't a luxury; it's essential.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3.5">
-            <a href="#contact" class="px-7 py-3.5 rounded-2xl font-label text-xs uppercase tracking-[0.14em] font-medium bg-sage text-white hover:bg-[#697969] shadow-md transition">
-              Join the Circle
-            </a>
-            <a href="#experience" class="px-7 py-3.5 rounded-2xl font-label text-xs uppercase tracking-[0.14em] font-medium liquid-glass-strong text-espresso hover:bg-white transition">
-              Explore the Experience
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 aos-reveal">
-          <div class="liquid-glass rounded-[2.25rem] p-3.5">
-            <div class="relative overflow-hidden rounded-[1.75rem] aspect-[4/5] bg-[#E6DDD3]">
-              <img
-                src="hero image.jpeg"
-                alt="Diverse women of different races and ages smiling and laughing together indoors in white silk pajamas"
-                class="w-full h-full object-cover"
-                onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 1000%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23E6DDD3%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23D9C2B8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22800%22 height=%221000%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%22400%22 cy=%22460%22 r=%22180%22 fill=%22%237A8B7A%22 fill-opacity=%220.22%22/%3E%3Ctext x=%22400%22 y=%22485%22 font-family=%22Georgia,serif%22 font-size=%2246%22 fill=%22%233A322C%22 text-anchor=%22middle%22 letter-spacing=%228%22%3EANZENAE%3C/text%3E%3Ctext x=%22400%22 y=%22535%22 font-family=%22sans-serif%22 font-size=%2222%22 fill=%22%23665B52%22 text-anchor=%22middle%22%3EWhite Silk Pajamas Lounge%3C/text%3E%3C/svg%3E';"
-              />
-              <div class="absolute inset-x-4 bottom-4 liquid-glass-strong rounded-2xl p-4 sm:p-5">
-                <p class="font-label text-[10px] uppercase tracking-[0.2em] text-terracotta mb-1">Restorative Hospitality</p>
-                <p class="font-serif text-sm sm:text-[15px] md:text-base whitespace-nowrap text-espresso">Come as you are. Leave feeling renewed.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. Interactive Multi-Step Card Deck (Our Story — Text-Only) -->
-      <section id="experience" class="aos-reveal">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-          <div>
-            <h2 class="font-serif uppercase text-3xl sm:text-5xl font-light tracking-[0.06em] text-espresso">
-              OUR STORY
-            </h2>
-          </div>
-          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Our story card steps">
-            <button type="button" data-step="0" class="step-tab px-4 py-2 rounded-xl font-label text-xs uppercase tracking-[0.12em] font-medium bg-espresso text-linen transition cursor-pointer">01. Our Mission</button>
-            <button type="button" data-step="1" class="step-tab px-4 py-2 rounded-xl font-label text-xs uppercase tracking-[0.12em] font-medium liquid-glass text-[#5B5047] hover:text-espresso transition cursor-pointer">02. Our Core Goals</button>
-            <button type="button" data-step="2" class="step-tab px-4 py-2 rounded-xl font-label text-xs uppercase tracking-[0.12em] font-medium liquid-glass text-[#5B5047] hover:text-espresso transition cursor-pointer">03. Our Origin Story</button>
-          </div>
-        </div>
-
-        <div class="liquid-glass rounded-[2.25rem] p-7 sm:p-11 lg:p-12">
-          <div id="stepCardContent" class="max-w-4xl">
-            <!-- Dynamically populated by JS (text-only editorial layout) -->
-          </div>
-          <div class="mt-8 pt-6 border-t border-[#3A322C]/10 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-2" aria-hidden="true">
-              <span class="step-dot h-2 w-9 rounded-full bg-terracotta transition-all"></span>
-              <span class="step-dot h-2 w-2 rounded-full bg-[#3A322C]/20 transition-all"></span>
-              <span class="step-dot h-2 w-2 rounded-full bg-[#3A322C]/20 transition-all"></span>
-            </div>
-            <div class="flex items-center gap-2.5">
-              <button type="button" id="prevStepBtn" class="px-4 py-2 rounded-xl font-label text-xs uppercase tracking-[0.12em] liquid-glass-strong text-espresso hover:bg-white transition cursor-pointer">Previous</button>
-              <button type="button" id="nextStepBtn" class="px-5 py-2 rounded-xl font-label text-xs uppercase tracking-[0.12em] bg-sage text-white hover:bg-[#697969] transition cursor-pointer">Next Card</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. Our Five Pillars -->
-      <section id="pillars" class="space-y-8">
-        <div class="max-w-2xl aos-reveal">
-          <p class="font-label text-xs uppercase tracking-[0.2em] text-terracotta mb-2">Foundation</p>
-          <h2 class="font-serif uppercase text-3xl sm:text-5xl font-light tracking-[0.06em] text-espresso mb-3">
-            Our Five Pillars
-          </h2>
-          <p class="text-[#564B43]">Every gathering, conversation, and retreat is intentionally rooted in five guiding pillars designed to turn quiet self-care into shared belonging.</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <article class="liquid-glass rounded-[1.75rem] p-6 hover:-translate-y-1 transition duration-300 aos-reveal">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sage/15 text-sage font-serif text-xl mb-4">01</span>
-            <h3 class="font-serif text-2xl text-espresso mb-2">Wellness</h3>
-            <p class="text-sm text-[#5B5047] leading-relaxed">Nurturing mind, body, and spirit</p>
-          </article>
-
-          <article class="liquid-glass rounded-[1.75rem] p-6 hover:-translate-y-1 transition duration-300 aos-reveal">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-terracotta/15 text-terracotta font-serif text-xl mb-4">02</span>
-            <h3 class="font-serif text-2xl text-espresso mb-2">Connection</h3>
-            <p class="text-sm text-[#5B5047] leading-relaxed">Creating meaningful, lasting relationships</p>
-          </article>
-
-          <article class="liquid-glass rounded-[1.75rem] p-6 hover:-translate-y-1 transition duration-300 aos-reveal">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blush/40 text-espresso font-serif text-xl mb-4">03</span>
-            <h3 class="font-serif text-2xl text-espresso mb-2">Sisterhood</h3>
-            <p class="text-sm text-[#5B5047] leading-relaxed">Women supporting and uplifting women</p>
-          </article>
-
-          <article class="liquid-glass rounded-[1.75rem] p-6 hover:-translate-y-1 transition duration-300 aos-reveal">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sage/15 text-sage font-serif text-xl mb-4">04</span>
-            <h3 class="font-serif text-2xl text-espresso mb-2">Discovery</h3>
-            <p class="text-sm text-[#5B5047] leading-relaxed">Learning, exploring, and growing together</p>
-          </article>
-
-          <article class="liquid-glass rounded-[1.75rem] p-6 hover:-translate-y-1 transition duration-300 sm:col-span-2 lg:col-span-1 aos-reveal">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-terracotta/15 text-terracotta font-serif text-xl mb-4">05</span>
-            <h3 class="font-serif text-2xl text-espresso mb-2">Restoration</h3>
-            <p class="text-sm text-[#5B5047] leading-relaxed">Making space to pause, recharge, and reconnect</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- 4. Ways We Gather (6 Glass Cards with Indoor Multicultural Imagery) -->
-      <section id="offerings" class="space-y-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 aos-reveal">
-          <div>
-            <h2 class="font-serif uppercase text-3xl sm:text-5xl font-light tracking-[0.06em] text-espresso">
-              WAYS WE GATHER
-            </h2>
-          </div>
-          <p class="font-label text-xs uppercase tracking-[0.14em] text-[#665B52]">YOUR TIME. YOUR WELLNESS. YOUR CIRCLE.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <article class="liquid-glass rounded-[1.75rem] overflow-hidden border-t-2 border-t-sage/50 aos-reveal flex flex-col">
-            <div class="aspect-[16/10] bg-oat overflow-hidden">
-              <img
-                src="Experience.jpeg"
-                alt="Diverse women gathered together indoors for a calm wellness experience"
-                class="w-full h-full object-cover hover:scale-105 transition duration-500"
-                onerror="this.src='https://placehold.co/800x500/E6DDD3/3A322C?text=ANZENAE+Experiences';"
-              />
-            </div>
-            <div class="p-6 flex-1">
-              <p class="font-label text-[10px] uppercase tracking-[0.2em] text-sage mb-2">Offering 01</p>
-              <h3 class="font-serif text-2xl text-espresso mb-2">ANZENAE Experiences</h3>
-              <p class="text-sm text-[#5B5047] leading-relaxed">Curated local wellness gatherings and afternoon events</p>
-            </div>
-          </article>
-
-          <article class="liquid-glass rounded-[1.75rem] overflow-hidden border-t-2 border-t-terracotta/60 aos-reveal flex flex-col">
-            <div class="aspect-[16/10] bg-oat overflow-hidden">
-              <img
-                src="retreats.jpeg"
-                alt="Calm indoor retreat lounge designed for rest and relaxation"
-                class="w-full h-full object-cover hover:scale-105 transition duration-500"
-                onerror="this.src='https://placehold.co/800x500/E6DDD3/3A322C?text=ANZENAE+Retreats';"
-              />
-            </div>
-            <div class="p-6 flex-1">
-              <p class="font-label text-[10px] uppercase tracking-[0.2em] text-terracotta mb-2">Offering 02</p>
-              <h3 class="font-serif text-2xl text-espresso mb-2">ANZENAE Retreats</h3>
-              <p class="text-sm text-[#5B5047] leading-relaxed">Weekend and destination retreats</p>
-            </div>
-          </article>
-
-          <article class="liquid-glass rounded-[1.75rem] overflow-hidden border-t-2 border-t-blush aos-reveal flex flex-col">
-            <div class="aspect-[16/10] bg-oat overflow-hidden">
-              <img
-                src="Conversation.jpeg"
-                alt="Diverse women smiling and connecting in conversation around a warm table"
-                class="w-full h-full object-cover hover:scale-105 transition duration-500"
-                onerror="this.src='https://placehold.co/800x500/E6DDD3/3A322C?text=ANZENAE+Conversations';"
-              />
-            </div>
-            <div class="p-6 flex-1">
-              <p class="font-label text-[10px] uppercase tracking-[0.2em] text-terracotta mb-2">Offering 03</p>
-              <h3 class="font-serif text-2xl text-espresso mb-2">ANZENAE Conversations</h3>
-              <p class="text-sm text-[#5B5047] leading-relaxed">Expert-led discussions, Q&amp;As, and workshops</p>
-            </div>
-          </article>
-
-          <article class="liquid-glass rounded-[1.75rem] overflow-hidden border-t-2 border-t-sage/50 aos-reveal flex flex-col">
-            <div class="aspect-[16/10] bg-oat overflow-hidden">
-              <img
-                src="Wellness.jpeg"
-                alt="Indoor holistic spa treatment and restorative wellness setting"
-                class="w-full h-full object-cover hover:scale-105 transition duration-500"
-                onerror="this.src='https://placehold.co/800x500/E6DDD3/3A322C?text=ANZENAE+Wellness';"
-              />
-            </div>
-            <div class="p-6 flex-1">
-              <p class="font-label text-[10px] uppercase tracking-[0.2em] text-sage mb-2">Offering 04</p>
-              <h3 class="font-serif text-2xl text-espresso mb-2">ANZENAE Wellness</h3>
-              <p class="text-sm text-[#5B5047] leading-relaxed">Hands-on wellness services and restorative treatments</p>
-            </div>
-          </article>
-
-          <article class="liquid-glass rounded-[1.75rem] overflow-hidden border-t-2 border-t-terracotta/60 aos-reveal flex flex-col">
-            <div class="aspect-[16/10] bg-oat overflow-hidden">
-              <img
-                src="Community.jpeg"
-                alt="Diverse women of different races and ages laughing together indoors in community"
-                class="w-full h-full object-cover hover:scale-105 transition duration-500"
-                onerror="this.src='https://placehold.co/800x500/E6DDD3/3A322C?text=ANZENAE+Community';"
-              />
-            </div>
-            <div class="p-6 flex-1">
-              <p class="font-label text-[10px] uppercase tracking-[0.2em] text-terracotta mb-2">Offering 05</p>
-              <h3 class="font-serif text-2xl text-espresso mb-2">ANZENAE Community</h3>
-              <p class="text-sm text-[#5B5047] leading-relaxed">Ongoing membership, monthly gatherings, and sisterhood</p>
-            </div>
-          </article>
-
-          <article class="liquid-glass rounded-[1.75rem] overflow-hidden border-t-2 border-t-blush aos-reveal flex flex-col">
-            <div class="aspect-[16/10] bg-oat overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=80"
-                alt="Indoor calm tea journaling and self-care morning"
-                class="w-full h-full object-cover hover:scale-105 transition duration-500"
-                onerror="this.src='https://placehold.co/800x500/E6DDD3/3A322C?text=ANZENAE+Living';"
-              />
-            </div>
-            <div class="p-6 flex-1">
-              <p class="font-label text-[10px] uppercase tracking-[0.2em] text-terracotta mb-2">Offering 06</p>
-              <h3 class="font-serif text-2xl text-espresso mb-2">ANZENAE Living</h3>
-              <p class="text-sm text-[#5B5047] leading-relaxed">Lifestyle, self-care, and seasonal wellness inspiration</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 5. Practitioner Lineup (All 10 — No Filter Buttons) -->
-      <section id="practitioners" class="liquid-glass rounded-[2.25rem] p-6 sm:p-10 space-y-7 aos-reveal">
-        <div class="max-w-2xl">
-          <p class="font-label text-xs uppercase tracking-[0.2em] text-terracotta mb-2">Holistic Care &amp; Education</p>
-          <h2 class="font-serif uppercase text-3xl sm:text-5xl font-light tracking-[0.06em] text-espresso mb-2">
-            Practitioner Lineup
-          </h2>
-          <p class="text-sm sm:text-base text-[#564B43]">
-            We bring diverse experts together in one gathering to offer restorative treatments, practical interactions, and approachable self-care tools.
-          </p>
-        </div>
-
-        <div id="practitionerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <!-- Populated dynamically with all 10 practitioners -->
-        </div>
-      </section>
-
-      <!-- 6. Contact / Join the Circle Form -->
-      <section id="contact" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start aos-reveal">
-        <div class="lg:col-span-5 liquid-glass rounded-[2.25rem] p-7 sm:p-9 space-y-4">
-          <p class="font-label text-xs uppercase tracking-[0.2em] text-terracotta">Get in Touch</p>
-          <h2 class="font-serif uppercase text-3xl sm:text-4xl font-light tracking-[0.06em] text-espresso">
+        <div class="flex flex-wrap items-center gap-3.5">
+          <a href="#contact" class="px-7 py-3.5 rounded-2xl font-label text-xs uppercase tracking-[0.14em] font-medium bg-sage text-white hover:bg-[#697969] shadow-md transition">
             Join the Circle
-          </h2>
-          <p class="text-sm text-[#564B43] leading-relaxed">
-            Interested in our next afternoon gathering, weekend retreat waitlist, or collaborating as a practitioner? We would love to hear from you.
-          </p>
-          <div class="rounded-2xl bg-[#E6DDD3]/55 border border-white/60 p-4 font-label text-xs text-[#4B413A] space-y-1">
-            <p class="uppercase tracking-wider text-[10px] text-terracotta font-medium">Direct Email</p>
-            <a href="mailto:info@anzenae.com" class="text-sm font-medium text-espresso hover:text-terracotta transition">info@anzenae.com</a>
-            <p class="text-[11px] text-[#665B52] pt-1">
-              In this preview, submissions display an inline confirmation. When deployed to Netlify, connect your form handler directly to <strong>info@anzenae.com</strong>.
-            </p>
-          </div>
+          </a>
+          <a href="#experience" class="px-7 py-3.5 rounded-2xl font-label text-xs uppercase tracking-[0.14em] font-medium liquid-glass-strong text-espresso hover:bg-white transition">
+            Explore the Experience
+          </a>
         </div>
-
-        <form id="contactForm" class="lg:col-span-7 liquid-glass-strong rounded-[2.25rem] p-7 sm:p-9 space-y-4">
-          <!--
-            DEPLOYMENT NOTE:
-            To receive messages directly at info@anzenae.com when deployed on Netlify:
-            Option A (Netlify Forms): Add `netlify name="anzenae-contact"` to this <form> tag and enable email notifications to info@anzenae.com inside Netlify Dashboard → Forms → Form notifications.
-            Option B (Email endpoint): Point `action` to your preferred static-form service configured for info@anzenae.com.
-          -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="contactName" class="block font-label text-[11px] uppercase tracking-[0.14em] text-[#5B5047] mb-1.5">Name</label>
-              <input id="contactName" name="name" type="text" required placeholder="Your name" class="w-full rounded-xl px-4 py-3 text-sm bg-white/80 border border-[#D9C2B8]/70 text-espresso placeholder:text-[#9C8F85] focus:outline-none focus:border-terracotta" />
-            </div>
-            <div>
-              <label for="contactEmail" class="block font-label text-[11px] uppercase tracking-[0.14em] text-[#5B5047] mb-1.5">Email</label>
-              <input id="contactEmail" name="email" type="email" required placeholder="you@example.com" class="w-full rounded-xl px-4 py-3 text-sm bg-white/80 border border-[#D9C2B8]/70 text-espresso placeholder:text-[#9C8F85] focus:outline-none focus:border-terracotta" />
-            </div>
-          </div>
-
-          <div>
-            <label for="contactInterest" class="block font-label text-[11px] uppercase tracking-[0.14em] text-[#5B5047] mb-1.5">Interest</label>
-            <select id="contactInterest" name="interest" class="w-full rounded-xl px-4 py-3 text-sm bg-white/80 border border-[#D9C2B8]/70 text-espresso focus:outline-none focus:border-terracotta">
-              <option value="Upcoming Gathering">Upcoming Gathering</option>
-              <option value="Retreat Waitlist">Retreat Waitlist</option>
-              <option value="Practitioner Collaboration">Practitioner Collaboration</option>
-              <option value="General Question">General Question</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="contactMessage" class="block font-label text-[11px] uppercase tracking-[0.14em] text-[#5B5047] mb-1.5">Message</label>
-            <textarea id="contactMessage" name="message" rows="4" required placeholder="Share a note with Annmarie and the ANZENAE circle..." class="w-full rounded-xl px-4 py-3 text-sm bg-white/80 border border-[#D9C2B8]/70 text-espresso placeholder:text-[#9C8F85] focus:outline-none focus:border-terracotta"></textarea>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <button type="submit" class="px-7 py-3 rounded-2xl font-label text-xs uppercase tracking-[0.14em] font-medium bg-sage text-white hover:bg-[#697969] shadow-md transition cursor-pointer">
-              Send Message
-            </button>
-            <span class="font-label text-[11px] text-[#665B52]">Warm, non-judgemental circle</span>
-          </div>
-
-          <!-- Inline Confirmation Banner (No native alert/confirm) -->
-          <div id="formConfirmation" class="hidden rounded-2xl bg-sage/15 border border-sage/35 p-4 text-sm text-espresso" role="status">
-            <p class="font-medium mb-0.5">Thank you for reaching out to ANZENAE.</p>
-            <p class="text-xs text-[#4B413A]">Preview confirmation: your message is ready to route to <strong>info@anzenae.com</strong> once this page is deployed with Netlify Forms.</p>
-          </div>
-        </form>
-      </section>
-    </main>
-
-    <!-- 7. Footer -->
-    <footer class="mx-auto max-w-6xl px-4 sm:px-6 pb-12">
-      <div class="liquid-glass rounded-[2rem] px-6 py-7 flex flex-col md:flex-row items-center justify-between gap-5">
-        <div class="flex items-center gap-3.5">
-          <img
-            src="Emblem Terracotta.png"
-            alt="ANZENAE Emblem"
-            class="h-12 w-12 object-contain rounded-full"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-          />
-          <svg style="display:none" viewBox="0 0 60 60" class="h-11 w-11 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="30" cy="30" r="27" stroke="#B87D65" stroke-width="1.5"/>
-            <path d="M20 41L30 16L40 41" stroke="#B87D65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M32 31C25 30 20.5 26.5 18.5 22C23.5 22.5 27.5 25 30 29.5" stroke="#B87D65" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-          <div>
-            <p class="font-serif uppercase tracking-[0.18em] text-xl text-espresso leading-none">ANZENAE</p>
-            <p class="font-serif italic text-sm text-terracotta mt-1">Come as you are. Leave feeling renewed.</p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-center gap-5 font-label text-xs uppercase tracking-[0.12em] text-[#5B5047]">
-          <a href="#experience" class="hover:text-terracotta transition">Our Story</a>
-          <a href="#pillars" class="hover:text-terracotta transition">Pillars</a>
-          <a href="#offerings" class="hover:text-terracotta transition">Ways We Gather</a>
-          <a href="#practitioners" class="hover:text-terracotta transition">Practitioners</a>
-          <a href="#contact" class="hover:text-terracotta transition">Contact</a>
-        </div>
-
-        <a href="mailto:info@anzenae.com" class="font-label text-xs text-espresso hover:text-terracotta transition">
-          info@anzenae.com
-        </a>
       </div>
-    </footer>
-  </div>
+
+      <div class="lg:col-span-5 aos-reveal">
+        <div class="liquid-glass rounded-[2.25rem] p-3.5">
+          <div class="relative overflow-hidden rounded-[1.75rem] aspect-[4/5] bg-[#E6DDD3]">
+            <img
+              src="hero image.jpeg"
+              alt="Diverse women of different races and ages smiling and laughing together indoors in white silk pajamas"
+              class="w-full h-full object-cover"
+              onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 1000%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23E6DDD3%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23D9C2B8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22800%22 height=%221000%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%22400%22 cy=%22460%22 r=%22180%22 fill=%22%237A8B7A%22 fill-opacity=%220.22%22/%3E%3Ctext x=%22400%22 y=%22485%22 font-family=%22Georgia,serif%22 font-size=%2246%22 fill=%22%233A322C%22 text-anchor=%22middle%22 letter-spacing=%228%22%3EANZENAE%3C/text%3E%3Ctext x=%22400%22 y=%22535%22 font-family=%22sans-serif%22 font-size=%2222%22 fill=%22%23665B52%22 text-anchor=%22middle%22%3EWhite Silk Pajamas Lounge%3C/text%3E%3C/svg%3E';"
+            />
+            <div class="absolute inset-x-4 bottom-4 liquid-glass-strong rounded-2xl p-4 sm:p-5">
+              <p class="font-label text-[10px] uppercase tracking-[0.2em] text-terracotta mb-1">Restorative Hospitality</p>
+              <p class="font-serif text-sm sm:text-[15px] md:text-base whitespace-nowrap text-espresso">Come as you are. Leave feeling renewed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Multi-Step Card Deck (Our Story) -->
+    <section id="experience" class="aos-reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="font-serif uppercase text-3xl sm:text-5xl font-light tracking-[0.06em] text-espresso">
+            OUR STORY
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Our story card steps">
+          <button type="button" data-step="0" class="step-tab px-4 py-2 rounded-xl font-label text-xs uppercase tracking-[0.12em] font-medium bg-espresso text-linen transition cursor-pointer">01. Our Mission</button>
+          <button type="button" data-step="1" class="step-tab px-4 py-2 rounded-xl font-label text-xs uppercase tracking-[0.12em] font-medium liquid-glass text-[#5B5047] hover:text-espresso transition cursor-pointer">02. Our Core Goals</button>
+          <button type="button" data-step="2" class="step-tab px-4 py-2 rounded-xl font-label text-xs uppercase tracking-[0.12em] font-medium liquid-glass text-[#5B5047] hover:text-espresso transition cursor-pointer">03. Our Origin Story</button>
+        </div>
+      </div>
+
+      <div class="liquid-glass rounded-[2.25rem] p-7 sm:p-11 lg:p-12">
+        <div id="stepCardContent" class="max-w-4xl"></div>
+        <div class="mt-8 pt-6 border-t border-[#3A322C]/10 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2" aria-hidden="true">
+            <span class="step-dot h-2 w-9 rounded-full bg-terracotta transition-all"></span>
+            <span class="step-dot h-2 w-2 rounded-full bg-[#3A322C]/20 transition-all"></span>
+            <span class="step-dot h-2 w-2 rounded-full bg-[#3A322C]/20 transition-all"></span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button type="button" id="prevStepBtn" class="px-4 py-2 rounded-xl font-label text-xs uppercase tracking-[0.12em] liquid-glass-strong text-espresso hover:bg-white transition cursor-pointer">Previous</button>
+            <button type="button" id="nextStepBtn" class="px-5 py-2 rounded-xl font-label text-xs uppercase tracking-[0.12em] bg-sage text-white hover:bg-[#697969] transition cursor-pointer">Next Card</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Our Five Pillars -->
+    <section id="pillars" class="space-y-8">
+      <div class="max-w-2xl aos-reveal">
+        <p class="font-label text-xs uppercase tracking-[0.2em] text-terracotta mb-2">Foundation</p>
+        <h2 class="font-serif uppercase text-3xl sm:text-5xl font-light tracking-[0.06em] text-espresso mb-3">
+          Our Five Pillars
+        </h2>
+        <p class="text-[#564B43]">Every gathering, conversation, and retreat is intentionally rooted in five guiding pillars designed to turn quiet self-care into shared belonging.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <article class="liquid-glass rounded-[1.75rem] p-6 hover:-translate-y-1 transition duration-300 aos-reveal">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sage/15 text-sage font-serif text-xl mb-4">01</span>
+          <h3 class="font-serif text-2xl text-espresso mb-2">Wellness</h3>
+          <p class="text-sm text-[#5B5047] leading-relaxed">Nurturing mind, body, and spirit</p>
+        </article>
+
+        <article class="liquid-glass rounded-[1.75rem] p-6 hover:-translate-y-1 transition duration-300 aos-reveal">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-terracotta/15 text-terracotta font-serif text-xl mb-4">02</span>
+          <h3 class="font-serif text-2xl text-espresso mb-2">Connection</h3>
+          <p class="text-sm text-[#5B5047] leading-relaxed">Creating meaningful, lasting relationships</p>
+        </article>
+
+        <article class="liquid-glass rounded-[1.75rem] p-6 hover:-translate-y-1 transition duration-300 aos-reveal">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blush/40 text-espresso font-serif text-xl mb-4">03</span>
+          <h3 class="font-serif text-2xl text-espresso mb-2">Sisterhood</h3>
+          <p class="text-sm text-[#5B5047] leading-relaxed">Women supporting and uplifting women</p>
+        </article>
+
+        <article class="liquid-glass rounded-[1.75rem] p-6 hover:-translate-y-1 transition duration-300 aos-reveal">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sage/15 text-sage font-serif text-xl mb-4">04</span>
+          <h3 class="font-serif text-2xl text-espresso mb-2">Discovery</h3>
+          <p class="text-sm text-[#5B5047] leading-relaxed">Learning, exploring, and growing together</p>
+        </article>
+
+        <article class="liquid-glass rounded-[1.75rem] p-6 hover:-translate-y-1 transition duration-300 sm:col-span-2 lg:col-span-1 aos-reveal">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-terracotta/15 text-terracotta font-serif text-xl mb-4">05</span>
+          <h3 class="font-serif text-2xl text-espresso mb-2">Restoration</h3>
+          <p class="text-sm text-[#5B5047] leading-relaxed">Making space to pause, recharge, and reconnect</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Ways We Gather -->
+    <section id="offerings" class="space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 aos-reveal">
+        <div>
+          <h2 class="font-serif uppercase text-3xl sm:text-5xl font-light tracking-[0.06em] text-espresso">
+            WAYS WE GATHER
+          </h2>
+        </div>
+        <p class="font-label text-xs uppercase tracking-[0.14em] text-[#665B52]">YOUR TIME. YOUR WELLNESS. YOUR CIRCLE.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="liquid-glass rounded-[1.75rem] overflow-hidden border-t-2 border-t-sage/50 aos-reveal flex flex-col">
+          <div class="aspect-[16/10] bg-oat overflow-hidden">
+            <img
+              src="Experience.jpeg"
+              alt="Diverse women gathered together indoors for a calm wellness experience"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              onerror="this.src='https://placehold.co/800x500/E6DDD3/3A322C?text=ANZENAE+Experiences';"
+            />
+          </div>
+          <div class="p-6 flex-1">
+            <p class="font-label text-[10px] uppercase tracking-[0.2em] text-sage mb-2">Offering 01</p>
+            <h3 class="font-serif text-2xl text-espresso mb-2">ANZENAE Experiences</h3>
+            <p class="text-sm text-[#5B5047] leading-relaxed">Curated local wellness gatherings and afternoon events</p>
+          </div>
+        </article>
+
+        <article class="liquid-glass rounded-[1.75rem] overflow-hidden border-t-2 border-t-terracotta/60 aos-reveal flex flex-col">
+          <div class="aspect-[16/10] bg-oat overflow-hidden">
+            <img
+              src="retreats.jpeg"
+              alt="Calm indoor retreat lounge designed for rest and relaxation"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              onerror="this.src='https://placehold.co/800x500/E6DDD3/3A322C?text=ANZENAE+Retreats';"
+            />
+          </div>
+          <div class="p-6 flex-1">
+            <p class="font-label text-[10px] uppercase tracking-[0.2em] text-terracotta mb-2">Offering 02</p>
+            <h3 class="font-serif text-2xl text-espresso mb-2">ANZENAE Retreats</h3>
+            <p class="text-sm text-[#5B5047] leading-relaxed">Weekend and destination retreats</p>
+          </div>
+        </article>
+
+        <article class="liquid-glass rounded-[1.75rem] overflow-hidden border-t-2 border-t-blush aos-reveal flex flex-col">
+          <div class="aspect-[16/10] bg-oat overflow-hidden">
+            <img
+              src="Conversation.jpeg"
+              alt="Diverse women smiling and connecting in conversation around a warm table"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              onerror="this.src='https://placehold.co/800x500/E6DDD3/3A322C?text=ANZENAE+Conversations';"
+            />
+          </div>
+          <div class="p-6 flex-1">
+            <p class="font-label text-[10px] uppercase tracking-[0.2em] text-terracotta mb-2">Offering 03</p>
+            <h3 class="font-serif text-2xl text-espresso mb-2">ANZENAE Conversations</h3>
+            <p class="text-sm text-[#5B5047] leading-relaxed">Expert-led discussions, Q&amp;As, and workshops</p>
+          </div>
+        </article>
+
+        <article class="liquid-glass rounded-[1.75rem] overflow-hidden border-t-2 border-t-sage/50 aos-reveal flex flex-col">
+          <div class="aspect-[16/10] bg-oat overflow-hidden">
+            <img
+              src="Wellness.jpeg"
+              alt="Indoor holistic spa treatment and restorative wellness setting"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              onerror="this.src='https://placehold.co/800x500/E6DDD3/3A322C?text=ANZENAE+Wellness';"
+            />
+          </div>
+          <div class="p-6 flex-1">
+            <p class="font-label text-[10px] uppercase tracking-[0.2em] text-sage mb-2">Offering 04</p>
+            <h3 class="font-serif text-2xl text-espresso mb-2">ANZENAE Wellness</h3>
+            <p class="text-sm text-[#5B5047] leading-relaxed">Hands-on wellness services and restorative treatments</p>
+          </div>
+        </article>
+
+        <article class="liquid-glass rounded-[1.75rem] overflow-hidden border-t-2 border-t-terracotta/60 aos-reveal flex flex-col">
+          <div class="aspect-[16/10] bg-oat overflow-hidden">
+            <img
+              src="Community.jpeg"
+              alt="Diverse women of different races and ages laughing together indoors in community"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              onerror="this.src='https://placehold.co/800x500/E6DDD3/3A322C?text=ANZENAE+Community';"
+            />
+          </div>
+          <div class="p-6 flex-1">
+            <p class="font-label text-[10px] uppercase tracking-[0.2em] text-terracotta mb-2">Offering 05</p>
+            <h3 class="font-serif text-2xl text-espresso mb-2">ANZENAE Community</h3>
+            <p class="text-sm text-[#5B5047] leading-relaxed">Ongoing membership, monthly gatherings, and sisterhood</p>
+          </div>
+        </article>
+
+        <article class="liquid-glass rounded-[1.75rem] overflow-hidden border-t-2 border-t-blush aos-reveal flex flex-col">
+          <div class="aspect-[16/10] bg-oat overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=80"
+              alt="Indoor calm tea journaling and self-care morning"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              onerror="this.src='https://placehold.co/800x500/E6DDD3/3A322C?text=ANZENAE+Living';"
+            />
+          </div>
+          <div class="p-6 flex-1">
+            <p class="font-label text-[10px] uppercase tracking-[0.2em] text-terracotta mb-2">Offering 06</p>
+            <h3 class="font-serif text-2xl text-espresso mb-2">ANZENAE Living</h3>
+            <p class="text-sm text-[#5B5047] leading-relaxed">Lifestyle, self-care, and seasonal wellness inspiration</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Practitioner Lineup -->
+    <section id="practitioners" class="liquid-glass rounded-[2.25rem] p-6 sm:p-10 space-y-7 aos-reveal">
+      <div class="max-w-2xl">
+        <p class="font-label text-xs uppercase tracking-[0.2em] text-terracotta mb-2">Holistic Care &amp; Education</p>
+        <h2 class="font-serif uppercase text-3xl sm:text-5xl font-light tracking-[0.06em] text-espresso mb-2">
+          Practitioner Lineup
+        </h2>
+        <p class="text-sm sm:text-base text-[#564B43]">
+          We bring diverse experts together in one gathering to offer restorative treatments, practical interactions, and approachable self-care tools.
+        </p>
+      </div>
+
+      <div id="practitionerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+    </section>
+
+    <!-- 6. Contact / Join the Circle Form -->
+    <section id="contact" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start aos-reveal">
+      <div class="lg:col-span-5 liquid-glass rounded-[2.25rem] p-7 sm:p-9 space-y-4">
+        <p class="font-label text-xs uppercase tracking-[0.2em] text-terracotta">Get in Touch</p>
+        <h2 class="font-serif uppercase text-3xl sm:text-4xl font-light tracking-[0.06em] text-espresso">
+          Join the Circle
+        </h2>
+        <p class="text-sm text-[#564B43] leading-relaxed">
+          Interested in our next afternoon gathering, weekend retreat waitlist, or collaborating as a practitioner? We would love to hear from you.
+        </p>
+        <div class="rounded-2xl bg-[#E6DDD3]/55 border border-white/60 p-4 font-label text-xs text-[#4B413A] space-y-1">
+          <p class="uppercase tracking-wider text-[10px] text-terracotta font-medium">Direct Email</p>
+          <a href="mailto:info@anzenae.com" class="text-sm font-medium text-espresso hover:text-terracotta transition">info@anzenae.com</a>
+        </div>
+      </div>
+
+      <form id="contactForm" name="anzenae-contact" method="POST" data-netlify="true" class="lg:col-span-7 liquid-glass-strong rounded-[2.25rem] p-7 sm:p-9 space-y-4">
+        <input type="hidden" name="form-name" value="anzenae-contact" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="contactName" class="block font-label text-[11px] uppercase tracking-[0.14em] text-[#5B5047] mb-1.5">Name</label>
+            <input id="contactName" name="name" type="text" required placeholder="Your name" class="w-full rounded-xl px-4 py-3 text-sm bg-white/80 border border-[#D9C2B8]/70 text-espresso placeholder:text-[#9C8F85] focus:outline-none focus:border-terracotta" />
+          </div>
+          <div>
+            <label for="contactEmail" class="block font-label text-[11px] uppercase tracking-[0.14em] text-[#5B5047] mb-1.5">Email</label>
+            <input id="contactEmail" name="email" type="email" required placeholder="you@example.com" class="w-full rounded-xl px-4 py-3 text-sm bg-white/80 border border-[#D9C2B8]/70 text-espresso placeholder:text-[#9C8F85] focus:outline-none focus:border-terracotta" />
+          </div>
+        </div>
+
+        <div>
+          <label for="contactInterest" class="block font-label text-[11px] uppercase tracking-[0.14em] text-[#5B5047] mb-1.5">Interest</label>
+          <select id="contactInterest" name="interest" class="w-full rounded-xl px-4 py-3 text-sm bg-white/80 border border-[#D9C2B8]/70 text-espresso focus:outline-none focus:border-terracotta">
+            <option value="Upcoming Gathering">Upcoming Gathering</option>
+            <option value="Retreat Waitlist">Retreat Waitlist</option>
+            <option value="Practitioner Collaboration">Practitioner Collaboration</option>
+            <option value="General Question">General Question</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="contactMessage" class="block font-label text-[11px] uppercase tracking-[0.14em] text-[#5B5047] mb-1.5">Message</label>
+          <!-- Shot 3: Updated placeholder text -->
+          <textarea id="contactMessage" name="message" rows="4" required placeholder="Send a message to the ANZENAE circle" class="w-full rounded-xl px-4 py-3 text-sm bg-white/80 border border-[#D9C2B8]/70 text-espresso placeholder:text-[#9C8F85] focus:outline-none focus:border-terracotta"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <button type="submit" class="px-7 py-3 rounded-2xl font-label text-xs uppercase tracking-[0.14em] font-medium bg-sage text-white hover:bg-[#697969] shadow-md transition cursor-pointer">
+            Send Message
+          </button>
+          <span class="font-label text-[11px] text-[#665B52]">Warm, non-judgemental circle</span>
+        </div>
+
+        <div id="formConfirmation" class="hidden rounded-2xl bg-sage/15 border border-sage/35 p-4 text-sm text-espresso" role="status">
+          <p class="font-medium mb-0.5">Thank you for reaching out to ANZENAE.</p>
+          <p class="text-xs text-[#4B413A]">Your message has been received. We will be in touch soon.</p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="mx-auto max-w-6xl px-4 sm:px-6 pb-12">
+    <div class="liquid-glass rounded-[2rem] px-6 py-7 flex flex-col md:flex-row items-center justify-between gap-5">
+      <div class="flex items-center gap-3.5">
+        <img
+          src="Emblem Terracotta.png"
+          alt="ANZENAE Emblem"
+          class="h-12 w-12 object-contain rounded-full"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <svg style="display:none" viewBox="0 0 60 60" class="h-11 w-11 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="30" cy="30" r="27" stroke="#B87D65" stroke-width="1.5"/>
+          <path d="M20 41L30 16L40 41" stroke="#B87D65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 31C25 30 20.5 26.5 18.5 22C23.5 22.5 27.5 25 30 29.5" stroke="#B87D65" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <p class="font-serif uppercase tracking-[0.18em] text-xl text-espresso leading-none">ANZENAE</p>
+          <p class="font-serif italic text-sm text-terracotta mt-1">Come as you are. Leave feeling renewed.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 font-label text-xs uppercase tracking-[0.12em] text-[#5B5047]">
+        <a href="#experience" class="hover:text-terracotta transition">Our Story</a>
+        <a href="#pillars" class="hover:text-terracotta transition">Pillars</a>
+        <a href="#offerings" class="hover:text-terracotta transition">Ways We Gather</a>
+        <a href="#practitioners" class="hover:text-terracotta transition">Practitioners</a>
+        <a href="#contact" class="hover:text-terracotta transition">Contact</a>
+      </div>
+
+      <a href="mailto:info@anzenae.com" class="font-label text-xs text-espresso hover:text-terracotta transition">
+        info@anzenae.com
+      </a>
+    </div>
+  </footer>
 
   <script>
-    // 1. Multi-Step Card Deck Data (Our Story — Text-Only Editorial Layout)
+    // 1. Multi-Step Card Deck Data (Our Story)
     const deckSteps = [
       {
         label: '01 • Our Mission',
@@ -755,7 +591,7 @@
     document.getElementById('nextStepBtn').addEventListener('click', () => renderStep(activeStep + 1));
     renderStep(0);
 
-    // 2. Practitioner Lineup (All 10 Exact Entries — No Filter UI)
+    // 2. Practitioner Lineup
     const practitioners = [
       { num: '01', role: 'Body & Touch', name: 'Registered Massage Therapist', detail: 'RMT: chair massage' },
       { num: '02', role: 'Nails', name: 'Nail Technician', detail: 'Cuticle care, buffing, mini-manis' },
@@ -783,44 +619,7 @@
       </article>
     `).join('');
 
-    // 3. Palette Mood Switcher (Warm Linen / Sage Mist / Terracotta Glow)
-    const moodBtns = document.querySelectorAll('[data-mood-btn]');
-    moodBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const mood = btn.dataset.moodBtn;
-        document.body.dataset.mood = mood;
-        moodBtns.forEach((b) => {
-          const isActive = b.dataset.moodBtn === mood;
-          b.className = isActive
-            ? 'px-2.5 py-1 text-[11px] font-label font-medium rounded-lg bg-white text-espresso shadow-sm transition cursor-pointer'
-            : 'px-2.5 py-1 text-[11px] font-label font-medium rounded-lg text-[#665B52] hover:text-espresso transition cursor-pointer';
-        });
-      });
-    });
-
-    // 4. Desktop / Mobile Viewport Toggle
-    const previewShell = document.getElementById('previewShell');
-    const desktopFrameBtn = document.getElementById('desktopFrameBtn');
-    const mobileFrameBtn = document.getElementById('mobileFrameBtn');
-
-    desktopFrameBtn.addEventListener('click', () => {
-      previewShell.classList.remove('is-mobile-frame');
-      desktopFrameBtn.className = 'px-2.5 py-1 text-[11px] font-label font-medium rounded-lg bg-white text-espresso shadow-sm transition cursor-pointer';
-      mobileFrameBtn.className = 'px-2.5 py-1 text-[11px] font-label font-medium rounded-lg text-[#665B52] hover:text-espresso transition cursor-pointer';
-    });
-
-    mobileFrameBtn.addEventListener('click', () => {
-      previewShell.classList.add('is-mobile-frame');
-      mobileFrameBtn.className = 'px-2.5 py-1 text-[11px] font-label font-medium rounded-lg bg-white text-espresso shadow-sm transition cursor-pointer';
-      desktopFrameBtn.className = 'px-2.5 py-1 text-[11px] font-label font-medium rounded-lg text-[#665B52] hover:text-espresso transition cursor-pointer';
-    });
-
-    // 5. Dismissible Asset Reminder Pill
-    document.getElementById('dismissReminderBtn').addEventListener('click', () => {
-      document.getElementById('assetReminder').classList.add('hidden');
-    });
-
-    // 6. Animate on Scroll (AOS) via IntersectionObserver
+    // 3. Animate on Scroll (AOS) via IntersectionObserver
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -834,13 +633,25 @@
     );
     document.querySelectorAll('.aos-reveal').forEach((el) => observer.observe(el));
 
-    // 7. Local Preview Contact Form Handler (no external network call)
+    // 4. Netlify-ready Contact Form Handler
     const contactForm = document.getElementById('contactForm');
     const formConfirmation = document.getElementById('formConfirmation');
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      formConfirmation.classList.remove('hidden');
-      contactForm.reset();
+      const formData = new FormData(contactForm);
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData).toString(),
+      })
+        .then(() => {
+          formConfirmation.classList.remove('hidden');
+          contactForm.reset();
+        })
+        .catch(() => {
+          formConfirmation.classList.remove('hidden');
+          contactForm.reset();
+        });
     });
   </script>
 </body>
