@@ -625,6 +625,83 @@
       display: none !important;
     }
 
+    /* 4.5. Pilot Details Section */
+    .details-card {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 44px 36px;
+    }
+
+    .details-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .detail-item {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--oat);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .detail-item-wide {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--oat);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .detail-value {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--espresso);
+      line-height: 1.5;
+    }
+
+    .detail-sub {
+      font-size: 13px;
+      color: rgba(58, 50, 44, 0.72);
+    }
+
+    .detail-note {
+      background: rgba(122, 139, 122, 0.1);
+      border: 1px solid rgba(122, 139, 122, 0.28);
+      border-radius: 18px;
+      padding: 18px 22px;
+      text-align: center;
+    }
+
+    .detail-note .detail-label {
+      color: var(--sage);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .detail-note p {
+      font-size: 14px;
+      color: var(--espresso);
+      line-height: 1.6;
+    }
+
     /* 5. Reserve Your Spot Section */
     .reserve-card {
       max-width: 760px;
@@ -731,6 +808,83 @@
       display: none;
     }
 
+    /* 5.5. Pilot FAQs Accordion */
+    .faq-card {
+      max-width: 760px;
+      margin: 28px auto 0;
+      padding: 36px 32px;
+    }
+
+    .faq-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--oat);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .faq-item[open] {
+      background: var(--bg-white);
+      border-color: rgba(184, 125, 101, 0.45);
+    }
+
+    .faq-question {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--espresso);
+      user-select: none;
+    }
+
+    .faq-question::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--linen);
+      color: var(--terracotta);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+      transition: transform 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+      background: var(--terracotta);
+      color: var(--bg-white);
+    }
+
+    .faq-answer {
+      padding: 0 22px 18px;
+      font-size: 14px;
+      color: rgba(58, 50, 44, 0.8);
+      line-height: 1.65;
+    }
+
     /* 6. Footer */
     .site-footer {
       border-top: 1px solid rgba(230, 221, 211, 0.85);
@@ -763,6 +917,9 @@
       .slides-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
       .form-grid {
         grid-template-columns: 1fr;
       }
@@ -786,7 +943,9 @@
       }
       .hero-card,
       .teaser-card,
-      .reserve-card {
+      .details-card,
+      .reserve-card,
+      .faq-card {
         padding: 32px 20px;
       }
       .footer-inner {
@@ -907,6 +1066,49 @@
       </div>
     </section>
 
+    <!-- 4.5. Pilot Details Section -->
+    <section id="details">
+      <div class="container">
+        <div class="liquid-glass details-card">
+          <div class="details-header">
+            <span class="eyebrow">At a Glance</span>
+            <h2 class="section-title">Pilot Details</h2>
+          </div>
+
+          <div class="details-grid">
+            <div class="detail-item">
+              <span class="detail-label">When &amp; Where</span>
+              <p class="detail-value">February 2027</p>
+              <p class="detail-sub">Durham Region area</p>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label">Duration</span>
+              <p class="detail-value">3 hours of unhurried restoration</p>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label">Pilot Event Ticket Range</span>
+              <p class="detail-value">$75 to $125 CAD per person</p>
+              <p class="detail-sub">No hidden add-ons</p>
+            </div>
+          </div>
+
+          <div class="detail-item-wide">
+            <span class="detail-label">What's Included</span>
+            <p class="detail-value" style="margin-top: 6px; font-weight: 400;">
+              Pajamas and slippers, custom zero-proof botanical drinks, elevated harvest charcuterie and dessert spread, gentle beginner-friendly movement, various spa-like treatments, expert-led wellness conversation and swag bags.
+            </p>
+          </div>
+
+          <div class="detail-note">
+            <span class="detail-label">Vibe &amp; Solo-Friendly Note</span>
+            <p>Alcohol-free, non-judgmental, and designed so coming solo feels completely natural.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 5. Reserve Your Spot Card -->
     <section id="reserve">
       <div class="container">
@@ -962,6 +1164,66 @@
           <div class="form-confirmation" id="formConfirmation" role="status" aria-live="polite">
             <h3>Thank you for requesting your invitation.</h3>
             <p>We have received your details and will reach out personally very soon.</p>
+          </div>
+        </div>
+
+        <!-- 5.5. Collapsible Pilot FAQs Accordion -->
+        <div class="liquid-glass faq-card" id="faq">
+          <div class="faq-header">
+            <span class="eyebrow">Good to Know</span>
+            <h2 class="section-title">Pilot FAQs</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>Can I come solo?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-answer">
+                Yes, most women do, and use it as an opportunity to meet and connect with like-minded women.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>What should I expect to wear?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-answer">
+                We ask that you wear black: socks, tights, and a fitted shirt, as you'll be asked to change into pajamas and slippers so you can fully unwind.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>Is alcohol served?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-answer">
+                No, it is a completely alcohol-free afternoon with custom zero-proof botanical drinks, bottled water, juice, soda &amp; tea.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>Is the movement beginner-friendly?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-answer">
+                Yes, gentle stretching and mindfulness that can be done seated or standing.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>How does pricing and confirmation work?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-answer">
+                Early bird tickets are $75. Regular price tickets are $125 CAD per person.
+              </div>
+            </details>
           </div>
         </div>
       </div>
